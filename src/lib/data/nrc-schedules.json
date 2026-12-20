@@ -1,0 +1,49 @@
+{
+  "routes": [
+    {
+      "id": "lagos-ibadan",
+      "origin": "Lagos",
+      "originCode": "LOS",
+      "destination": "Ibadan",
+      "destinationCode": "IBD",
+      "departures": ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00"],
+      "classes": {
+        "economy": { "price": 3500, "baggage": 25 },
+        "business": { "price": 5500, "baggage": 35 }
+      },
+      "duration": "3h 20m",
+      "provider": "Nigerian Railway Corporation",
+      "active": true
+    },
+    {
+      "id": "abuja-kaduna",
+      "origin": "Abuja",
+      "originCode": "ABV",
+      "destination": "Kaduna",
+      "destinationCode": "KAD",
+      "departures": ["07:00", "09:00", "13:00", "15:00", "17:00"],
+      "classes": {
+        "economy": { "price": 2500, "baggage": 25 },
+        "business": { "price": 4500, "baggage": 35 }
+      },
+      "duration": "2h 30m",
+      "provider": "Nigerian Railway Corporation",
+      "active": true
+    },
+    {
+      "id": "warri-itakpe",
+      "origin": "Warri",
+      "originCode": "WAR",
+      "destination": "Itakpe",
+      "destinationCode": "ITK",
+      "departures": ["08:00", "12:00", "16:00"],
+      "classes": {
+        "economy": { "price": 4000, "baggage": 25 },
+        "business": { "price": 6000, "baggage": 35 }
+      },
+      "duration": "2h 45m",
+      "provider": "Nigerian Railway Corporation",
+      "active": true
+    }
+  ]
+}

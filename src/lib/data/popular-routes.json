@@ -1,0 +1,14 @@
+{
+  "routes": [
+    { "origin": "Lagos", "destination": "Abuja", "active": true },
+    { "origin": "Abuja", "destination": "Lagos", "active": true },
+    { "origin": "Lagos", "destination": "Port Harcourt", "active": true },
+    { "origin": "Port Harcourt", "destination": "Lagos", "active": true },
+    { "origin": "Lagos", "destination": "Enugu", "active": true },
+    { "origin": "Abuja", "destination": "Kano", "active": true },
+    { "origin": "Lagos", "destination": "Ibadan", "active": true },
+    { "origin": "Abuja", "destination": "Kaduna", "active": true },
+    { "origin": "Warri", "destination": "Itakpe", "active": true },
+    { "origin": "Lagos", "destination": "Benin City", "active": true }
+  ]
+}

@@ -1,0 +1,206 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "darwin-arm64"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String?
+  password      String?
+  image         String?
+  role          Role           @default(USER)
+  subscription  Subscription?
+  searches      SearchHistory[]
+  bookings      UserBooking[]
+  travelPlans   TravelPlan[]
+  searchLimit   SearchLimit?
+  priceAlerts   PriceAlert[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([email])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model Subscription {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan        Plan     @default(FREE)
+  status      Status   @default(ACTIVE)
+  startDate   DateTime @default(now())
+  endDate     DateTime
+  paymentRef  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+enum Plan {
+  FREE
+  PRO
+}
+
+enum Status {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+
+model SearchHistory {
+  id        String   @id @default(cuid())
+  userId    String?
+  query     String
+  filters   Json?
+  results   Json?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model FlightCache {
+  id          String   @id @default(cuid())
+  cacheKey    String   @unique
+  results     Json
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([cacheKey])
+  @@index([expiresAt])
+}
+
+model UserBooking {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  origin      String
+  destination String
+  travelDate  DateTime
+  travelTime  String?
+  class       String
+  provider    String
+  price       Float
+  currency    String   @default("NGN")
+  bookingUrl  String
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+}
+
+model TravelPlan {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  segments    Json
+  totalPrice  Float?
+  currency    String   @default("NGN")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SearchLimit {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date        DateTime @default(now())
+  count       Int      @default(0)
+  updatedAt   DateTime @updatedAt
+}
+
+model SeasonalDeal {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  link        String
+  imageUrl    String?
+  expiryDate  DateTime
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Disclaimer {
+  id          String   @id @default(cuid())
+  content     String
+  active      Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+}
+
+model BaggageFee {
+  id          String   @id @default(cuid())
+  provider    String   @unique
+  providerName String
+  type        String
+  freeAllowanceKg Int   @default(20)
+  excessFeePerKg Float
+  currency    String   @default("NGN")
+  updatedAt   DateTime @updatedAt
+
+  @@index([provider])
+}
+
+model PopularRoute {
+  id          String   @id @default(cuid())
+  origin      String
+  destination String
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+model Airline {
+  code        String   @id
+  name        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PriceAlert {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  origin        String
+  destination   String
+  targetPrice   Int
+  departureDate DateTime
+  alertType     AlertType @default(EMAIL)
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([isActive])
+}
+
+enum AlertType {
+  EMAIL
+}
+
+model AlternativeRoute {
+  id                      String   @id @default(cuid())
+  origin                  String
+  destination             String
+  alternativeOrigin       String
+  alternativeDestination  String
+  transportType           TransportType
+  estimatedCost           Int
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  @@index([origin, destination])
+}
+
+enum TransportType {
+  TRAIN
+  BUS
+}

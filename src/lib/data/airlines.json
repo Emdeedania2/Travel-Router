@@ -1,0 +1,22 @@
+{
+  "airlines": [
+    { "code": "P4", "name": "Air Peace" },
+    { "code": "N2", "name": "Aero Contractors" },
+    { "code": "DN", "name": "Dana Air" },
+    { "code": "Q9", "name": "Azman Air" },
+    { "code": "VM", "name": "Max Air" },
+    { "code": "AJ", "name": "Arik Air" },
+    { "code": "IQ", "name": "Airlink" },
+    { "code": "NG", "name": "NG Eagle" },
+    { "code": "DA", "name": "Green Africa Airways" },
+    { "code": "OJ", "name": "Overland Airways" },
+    { "code": "P0", "name": "Proflight Zambia" },
+    { "code": "ET", "name": "Ethiopian Airlines" },
+    { "code": "EK", "name": "Emirates" },
+    { "code": "QR", "name": "Qatar Airways" },
+    { "code": "TK", "name": "Turkish Airlines" },
+    { "code": "KQ", "name": "Kenya Airways" },
+    { "code": "VS", "name": "Virgin Atlantic" },
+    { "code": "BA", "name": "British Airways" }
+  ]
+}

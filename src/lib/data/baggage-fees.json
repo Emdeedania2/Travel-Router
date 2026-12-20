@@ -1,0 +1,14 @@
+{
+  "fees": [
+    { "provider": "P4", "providerName": "Air Peace", "type": "airline", "freeAllowanceKg": 20, "excessFeePerKg": 1500, "currency": "NGN" },
+    { "provider": "N2", "providerName": "Aero Contractors", "type": "airline", "freeAllowanceKg": 20, "excessFeePerKg": 1600, "currency": "NGN" },
+    { "provider": "DN", "providerName": "Dana Air", "type": "airline", "freeAllowanceKg": 20, "excessFeePerKg": 1400, "currency": "NGN" },
+    { "provider": "Q9", "providerName": "Azman Air", "type": "airline", "freeAllowanceKg": 20, "excessFeePerKg": 1500, "currency": "NGN" },
+    { "provider": "VM", "providerName": "Max Air", "type": "airline", "freeAllowanceKg": 20, "excessFeePerKg": 1500, "currency": "NGN" },
+    { "provider": "AJ", "providerName": "Arik Air", "type": "airline", "freeAllowanceKg": 23, "excessFeePerKg": 1800, "currency": "NGN" },
+    { "provider": "NG", "providerName": "NG Eagle", "type": "airline", "freeAllowanceKg": 20, "excessFeePerKg": 1500, "currency": "NGN" },
+    { "provider": "DA", "providerName": "Green Africa Airways", "type": "airline", "freeAllowanceKg": 15, "excessFeePerKg": 1200, "currency": "NGN" },
+    { "provider": "OJ", "providerName": "Overland Airways", "type": "airline", "freeAllowanceKg": 20, "excessFeePerKg": 1400, "currency": "NGN" },
+    { "provider": "NRC", "providerName": "Nigerian Railway Corporation", "type": "train", "freeAllowanceKg": 25, "excessFeePerKg": 500, "currency": "NGN" }
+  ]
+}
